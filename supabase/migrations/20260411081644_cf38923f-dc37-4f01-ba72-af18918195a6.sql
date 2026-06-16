@@ -1,0 +1,2 @@
+ALTER TABLE public.user_cycles DROP CONSTRAINT user_cycles_status_check;
+ALTER TABLE public.user_cycles ADD CONSTRAINT user_cycles_status_check CHECK (status = ANY (ARRAY['pending', 'active', 'completed', 'expired', 'rejected']));
